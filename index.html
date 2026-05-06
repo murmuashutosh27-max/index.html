@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodX Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+    background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+    position:fixed;
+    width:100%;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.5);
+    z-index:1000;
+}
+
+.logo{font-size:26px;font-weight:700;color:#ff7a18;}
+
+nav ul{display:flex;gap:25px;list-style:none;}
+nav a{color:#fff;text-decoration:none;transition:.3s;}
+nav a:hover{color:#ff7a18}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:65px;
+    animation:fadeDown 1.5s ease;
+}
+
+.hero p{margin:20px 0;}
+
+.btn{
+    padding:12px 25px;
+    border-radius:30px;
+    border:none;
+    background:linear-gradient(45deg,#ff7a18,#ff3d3d);
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* SECTION */
+section{padding:100px 60px;}
+h2{text-align:center;margin-bottom:40px;font-size:36px}
+
+/* MENU */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1a1a1a;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.02);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+    text-align:center;
+}
+
+.price{color:#ff7a18;margin:10px 0;font-weight:bold}
+
+/* CART */
+.cart{
+    position:fixed;
+    right:0;
+    top:0;
+    width:300px;
+    height:100%;
+    background:#111;
+    padding:20px;
+    overflow:auto;
+}
+
+.cart li{
+    margin:10px 0;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ANIMATION */
+@keyframes fadeDown{
+    from{opacity:0;transform:translateY(-40px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.hidden{opacity:0;transform:translateY(40px);transition:1s}
+.show{opacity:1;transform:translateY(0)}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:10px;
+}
+.gallery img{
+    width:100%;
+    border-radius:10px;
+    transition:.3s;
+}
+.gallery img:hover{transform:scale(1.1)}
+
+/* CONTACT */
+.contact form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-width:400px;
+    margin:auto;
+}
+input,textarea{padding:10px;border:none;border-radius:10px}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+    header{padding:10px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">FoodX</div>
+<nav>
+<ul>
+<li><a href="#hero">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="hero">
+<div>
+<h1>Luxury Food Experience</h1>
+<p>Like Apple. But for Food 🍔</p>
+<button class="btn">Order Now</button>
+</div>
+</section>
+
+<section id="menu" class="hidden">
+<h2>Our Menu</h2>
+<div class="menu-grid" id="menuItems"></div>
+</section>
+
+<section id="gallery" class="hidden">
+<h2>Gallery</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+</div>
+</section>
+
+<section id="contact" class="contact hidden">
+<h2>Contact</h2>
+<form>
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn">Send</button>
+</form>
+</section>
+
+<footer style="text-align:center;padding:20px;background:#000">© 2026 FoodX</footer>
+
+<div class="cart">
+<h3>Cart</h3>
+<ul id="cartItems"></ul>
+<h4>Total ₹<span id="total">0</span></h4>
+</div>
+
+<script>
+
+// 30 REAL ITEMS
+const items = [
+{name:"Margherita Pizza",price:299,img:"https://images.unsplash.com/photo-1601924582975-7e6f4f9c2d42"},
+{name:"Pepperoni Pizza",price:349,img:"https://images.unsplash.com/photo-1594007654729-407eedc4fe2f"},
+{name:"Cheese Burger",price:199,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd"},
+{name:"Veg Burger",price:149,img:"https://images.unsplash.com/photo-1550547660-d9450f859349"},
+{name:"French Fries",price:99,img:"https://images.unsplash.com/photo-1576107232684-1279f390859f"},
+{name:"Pasta Alfredo",price:249,img:"https://images.unsplash.com/photo-1589307004179-3c4b6f9a7d7c"},
+{name:"Chicken Biryani",price:299,img:"https://images.unsplash.com/photo-1604908177522-402d0f7c2c9d"},
+{name:"Paneer Tikka",price:279,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950"},
+{name:"Tandoori Chicken",price:349,img:"https://images.unsplash.com/photo-1604908554165-8f4e2a6e0b3f"},
+{name:"Sushi Roll",price:399,img:"https://images.unsplash.com/photo-1562158070-622a3f7f1b3f"},
+{name:"Fried Rice",price:199,img:"https://images.unsplash.com/photo-1604909052743-94e8382c3c5c"},
+{name:"Noodles",price:189,img:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc"},
+{name:"Ice Cream",price:99,img:"https://images.unsplash.com/photo-1505253210343-0b1c2d5b3c1e"},
+{name:"Chocolate Cake",price:199,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587"},
+{name:"Donuts",price:149,img:"https://images.unsplash.com/photo-1542826438-bd32f43d626f"},
+{name:"Sandwich",price:129,img:"https://images.unsplash.com/photo-1550547660-d9450f859349"},
+{name:"Hot Dog",price:149,img:"https://images.unsplash.com/photo-1550547660-d9450f859349"},
+{name:"Steak",price:499,img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141"},
+{name:"Grilled Chicken",price:349,img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141"},
+{name:"Caesar Salad",price:199,img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141"},
+{name:"Tacos",price:249,img:"https://images.unsplash.com/photo-1551504734-5ee1c4a1479b"},
+{name:"Nachos",price:199,img:"https://images.unsplash.com/photo-1585238342028-78d387f4a707"},
+{name:"Spring Rolls",price:179,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950"},
+{name:"Dosa",price:129,img:"https://images.unsplash.com/photo-1589302168068-964664d93dc0"},
+{name:"Idli",price:99,img:"https://images.unsplash.com/photo-1604908177522-402d0f7c2c9d"},
+{name:"Pav Bhaji",price:149,img:"https://images.unsplash.com/photo-1604908177522-402d0f7c2c9d"},
+{name:"Chole Bhature",price:179,img:"https://images.unsplash.com/photo-1604908177522-402d0f7c2c9d"},
+{name:"Milkshake",price:149,img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699"},
+{name:"Coffee",price:99,img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93"},
+{name:"Green Tea",price:79,img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93"}
+];
+
+const menu=document.getElementById("menuItems");
+const cartList=document.getElementById("cartItems");
+const totalEl=document.getElementById("total");
+let cart=[];
+
+// DISPLAY
+items.forEach((item,i)=>{
+    const div=document.createElement("div");
+    div.className="card";
+    div.innerHTML=`
+    <img src="${item.img}">
+    <div class="card-content">
+    <h4>${item.name}</h4>
+    <div class="price">₹${item.price}</div>
+    <button class="btn" onclick="addToCart(${i})">Add</button>
+    </div>`;
+    menu.appendChild(div);
+});
+
+// CART
+function addToCart(i){
+    cart.push(items[i]);
+    renderCart();
+}
+
+function renderCart(){
+    cartList.innerHTML="";
+    let total=0;
+    cart.forEach((item,index)=>{
+        total+=item.price;
+        const li=document.createElement("li");
+        li.innerHTML=`${item.name} ₹${item.price}`;
+        cartList.appendChild(li);
+    });
+    totalEl.textContent=total;
+}
+
+// SCROLL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show");});
+});
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
